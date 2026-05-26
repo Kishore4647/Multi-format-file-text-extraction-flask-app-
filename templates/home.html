@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>home</title>
+</head>
+
+<body>
+    <CENter><h1>EXTRACT THE TEXT FROM ANY TYPE OF FILE</h1></CENter>
+    <form method="POST" enctype="multipart/form-data">
+        <label for="file">Choose File:</label>
+        <input type="file" id="file" name="uploaded_file">
+        <input type="submit" value="Upload">
+        <div>
+            <h2>Output</h2>
+            <h3>File Type : {% if file_format %}
+                .{{ file_format }}
+                {% else %}
+                None
+                {% endif %}
+            </h3>
+            {% if name %}
+            <!-- If 'name' variable is true (i.e., not empty, not None) -->
+            <!-- <p>{{ name }}</p> -->
+            <pre
+                style="white-space: pre-wrap; word-wrap: break-word; background:#f8f8f8; padding:1rem; border-radius:8px;">
+{{ name }}
+    </pre>
+            {% else %}
+            <!-- Otherwise (if 'name' is empty or missing) -->
+            <p>"no text extracted"</p>
+            {% endif %}
+
+
+        </div>
+    </form>
+</body>
+
+</html>
